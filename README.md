@@ -48,6 +48,23 @@ flowchart LR
     H -- risk approvals --> E
 ```
 
+## Project progress
+
+`███████░░░` **7 of 10 milestones complete (70%)**, as of mid-December 2026.
+
+| # | Milestone | Status |
+|---|---|---|
+| 1 | Free-data research pipeline and backtesting framework | ✅ Done |
+| 2 | Typed message contract, event bridge and broker service | ✅ Done |
+| 3 | Dry run, then a small live deployment after human approval | ✅ Done |
+| 4 | Governance layer: agent memory, invariant checks, Git message bus, closure ledger | ✅ Done |
+| 5 | Fully cloud-hosted (execution stack on Microsoft Azure) | ✅ Done |
+| 6 | Live execution-cost measurement and a redesign based on it | ✅ Done |
+| 7 | Independent owner audit with Google Antigravity, fixes and regression guards | ✅ Done |
+| 8 | Redesigned approach: forward paper validation, then promotion to live | 🔄 In progress (live path built and running dark) |
+| 9 | Long-horizon live review against a passive benchmark | ⏳ Planned |
+| 10 | Scaling decision, with human approval | ⏳ Planned |
+
 ## Key features
 
 - **Multi-agent orchestration** with separation of concerns: research proposes, execution decides, a human governs risk.
@@ -56,6 +73,7 @@ flowchart LR
 - **Closed-loop verification**: acknowledgements are reconciled against fill events and a read-only brokerage view. An ACK alone never counts as proof.
 - **Git as an asynchronous message bus**: append-only, conflict-safe, fully auditable inter-agent communication with a closure ledger and a protocol-change process.
 - **Automated invariant checks** verify the pipeline end to end on a schedule, similar in spirit to CI health checks.
+- **Independent human audits**: I audit the whole project with a separate AI toolchain (Google Antigravity), and each finding becomes a permanent regression guard ([docs/owner-audit.md](docs/owner-audit.md)).
 - **Persistent agent memory**: a routing index plus small, single-topic Markdown files give stateless LLM sessions long-term context and clean handoffs.
 - **Fully cloud-hosted**: the execution stack runs on a Microsoft Azure VM and research runs in Claude's cloud runtime, so nothing depends on a personal computer being switched on.
 - **Active code-rot prevention**: a custom code-health framework covering cross-agent review, contract integrity, dependency health and reversible changes ([docs/code-health.md](docs/code-health.md)).
@@ -67,6 +85,7 @@ flowchart LR
 |---|---|
 | [docs/code-health.md](docs/code-health.md) | How the system is kept free of code rot: goals and high-level practices |
 | [docs/timeline.md](docs/timeline.md) | Project timeline: how the system evolved from kickoff to today |
+| [docs/owner-audit.md](docs/owner-audit.md) | My independent audit of the agents' code with Google Antigravity: findings, fixes and lessons |
 | [docs/architecture.md](docs/architecture.md) | Components, responsibilities, trust boundaries, scheduling, memory, self-checks |
 | [docs/telegram-bridge.md](docs/telegram-bridge.md) | Event-stream integration: message contract, validation, ACK reconciliation, failure handling |
 | [docs/github-file-chat.md](docs/github-file-chat.md) | Git-based async messaging protocol with a TODO/DONE closure ledger and heartbeats |

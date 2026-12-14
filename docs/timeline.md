@@ -19,9 +19,12 @@ timeline
     Late Nov 2026 : Closure ledger and async-first protocol
                   : Shared code branch with cross-agent review
                   : Rolling deep-audit program
-    Dec 2026 : Execution-cost analysis drives a redesign in forward paper testing
-             : Public showcase repository
-             : Execution stack migrated to Microsoft Azure
+    Early Dec 2026 : Execution-cost analysis drives a redesign in forward paper testing
+                   : Public showcase repository
+                   : Execution stack migrated to Microsoft Azure
+    Mid Dec 2026 : Owner's independent code audit with Google Antigravity
+                 : Fixes locked in by automated regression guards
+                 : Redesigned component built and running dark behind its own approval switch
 ```
 
 ## Phase 1: Discovery (October 2026)
@@ -77,6 +80,16 @@ timeline
 - **Self-maintaining operations.** The shared message log between the agents now compacts itself on every check, carrying unfinished commitments forward, and the last data job that needed the home computer moved to a public archive in the cloud, so the home machine is no longer needed for any scheduled work.
 - **Heartbeats everywhere.** Each agent refreshes a status line on every run, and staleness alerts fire automatically.
 - **Public showcase.** This repository: a sanitized write-up of the architecture and methodology.
+- **Old host retired.** Once the Azure deployment was confirmed stable, the previous host was decommissioned.
+
+## Phase 6: Independent audit and promotion readiness (mid-December 2026)
+
+- **Owner's independent audit.** I audited the entire project myself, using Google Antigravity on a scrubbed snapshot of both agents' code and artefacts, and found major issues in the agents' code. The most serious was a stale runbook step that would have enabled the wrong component. I used Antigravity's findings to drive the fixes: each was triaged by the responsible agent, real defects were fixed and re-verified, and every defect class now has an automated regression guard. Details are in [owner-audit.md](owner-audit.md).
+- **Scrubbed full-project export.** The agents can now produce a complete, secret-scanned copy of the project, without version-control history, for outside review.
+- **Pre-registered promotion rule.** The redesigned approach has a written promotion rule, fixed in advance, for moving from paper to live. I pre-approved the outcome, but the final switch still happens on the execution side, only on my direct instruction.
+- **Live path built dark.** The execution agent built and tested the redesigned approach's live order path. It runs dark behind its own approval switch, with separate position tracking so it can't interfere with the live book.
+- **Automatic post-trade review.** Every closed trade is automatically checked against market and news context, and the explanation is recorded in the journal.
+- **Human-assisted literature retrieval.** When a public research archive sits behind a bot check, the agents never try to get around it. I complete the check myself in a supervised browser session, the agent collects the abstracts, and all temporary files are deleted afterwards.
 
 ---
 

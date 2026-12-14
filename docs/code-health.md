@@ -23,6 +23,7 @@ Two AI agents maintain two separate codebases that must keep agreeing with each 
 - **Dependency health tracking** on both sides.
 - **Upstream monitoring** of the broker API and data sources.
 - **Rotating deep audits and cleanup sweeps**, plus event-triggered audits after significant changes.
+- **Independent owner audits** with a separate AI toolchain (see [owner-audit.md](owner-audit.md)), whose findings become permanent regression guards.
 - **Procedures and agent memory treated like code**: versioned and kept deliberately small.
 - **Staged, reversible changes** for live code and infrastructure, including the migration of the execution stack to Microsoft Azure.
 
