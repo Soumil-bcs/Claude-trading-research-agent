@@ -1,6 +1,6 @@
 # Independent owner audit (December 2026)
 
-In mid-December 2026 I audited the whole project myself and found major issues in the code the two agents had written. This page covers how I ran the audit, what kinds of problems it found, how I used Google Antigravity to drive the fixes, and what changed afterwards. As everywhere in this repository, it leaves out strategy details, data and results.
+In mid-December 2026 I audited the whole project myself and found major issues in the code the two agents had written. This page covers how I ran the audit, what kinds of problems it found, how its findings drove the fixes, and how I keep auditing on my own. As everywhere in this repository, it leaves out strategy details, data and results.
 
 ## Why an independent audit
 
@@ -10,7 +10,7 @@ Both agents write, review and maintain code for each other, and both check their
 
 1. **Scrubbed snapshot.** The agents exported a full copy of the project to my machine: both agents' code, research scripts and artefacts, and the private message bus. Before export, they removed credentials, tokens, account identifiers, personal details and network addresses, and ran a secret scanner over every text file. Version-control history was left out entirely, because old commits can hold values that were later removed.
 2. **Static, read-only audit with Google Antigravity.** I used Antigravity to go through the snapshot without running anything. It looked for stale agent-written rules, mismatches between code and the data it produces, silent filtering and hard-coded caps, backtest integrity problems, and swallowed errors or silent fallbacks.
-3. **Triage by the responsible agent.** I sent the Antigravity report back to the agents, who had to explain each finding against the live system. Every finding got one of three labels: a real defect, a deliberate design choice (with the written reason), or a problem in an old study that no live rule depends on.
+3. **Triage by the responsible agent.** I sent the Antigravity report to the agents, who had to explain each finding against the live system. Every finding got one of three labels: a real defect, a deliberate design choice (with the written reason), or a problem in an old study that no live rule depends on.
 4. **Fix, verify, guard.** Real defects were fixed. Any analysis that a fix could affect was re-run, to confirm whether an earlier decision still held; none had to be reversed. Each class of defect then got an automated guard, so it fails loudly if it ever comes back.
 
 ## What it found
@@ -31,7 +31,7 @@ Several findings turned out to be deliberate choices, such as time budgets on sc
 
 - **Regression guards.** Every defect class above now has an automated check that fails if it reappears. Each guard was tested against the old, broken files to prove it catches them.
 - **New standing rules for the agents.** Every exclusion is written into the test plan with counts. Unknown values are never treated as zero and never slip past a constraint. Nothing that is skipped goes unlogged. Operational steps that depend on the other agent must be quoted from that agent's latest message, never from memory.
-- **Owner audits as a practice.** Independent human-led audits with a separate toolchain are now part of how the project is run, next to the agents' own reviews.
+- **Owner audits as an ongoing practice.** Antigravity found the issues; the fixes were made by the two agents. From now on, whenever something worries me, I audit the project myself with Antigravity and other AI tools that sit outside the system, next to the agents' own reviews.
 
 ## Takeaways
 

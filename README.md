@@ -73,7 +73,7 @@ flowchart LR
 - **Closed-loop verification**: acknowledgements are reconciled against fill events and a read-only brokerage view. An ACK alone never counts as proof.
 - **Git as an asynchronous message bus**: append-only, conflict-safe, fully auditable inter-agent communication with a closure ledger and a protocol-change process.
 - **Automated invariant checks** verify the pipeline end to end on a schedule, similar in spirit to CI health checks.
-- **Independent human audits**: I audit the whole project with a separate AI toolchain (Google Antigravity), and each finding becomes a permanent regression guard ([docs/owner-audit.md](docs/owner-audit.md)).
+- **Independent human audits**: I audit the whole project with outside AI tools (Google Antigravity and others) whenever something concerns me; the agents fix each finding and turn it into a permanent regression guard ([docs/owner-audit.md](docs/owner-audit.md)).
 - **Persistent agent memory**: a routing index plus small, single-topic Markdown files give stateless LLM sessions long-term context and clean handoffs.
 - **Fully cloud-hosted**: the execution stack runs on a Microsoft Azure VM and research runs in Claude's cloud runtime, so nothing depends on a personal computer being switched on.
 - **Active code-rot prevention**: a custom code-health framework covering cross-agent review, contract integrity, dependency health and reversible changes ([docs/code-health.md](docs/code-health.md)).
@@ -85,7 +85,7 @@ flowchart LR
 |---|---|
 | [docs/code-health.md](docs/code-health.md) | How the system is kept free of code rot: goals and high-level practices |
 | [docs/timeline.md](docs/timeline.md) | Project timeline: how the system evolved from kickoff to today |
-| [docs/owner-audit.md](docs/owner-audit.md) | My independent audit of the agents' code with Google Antigravity: findings, fixes and lessons |
+| [docs/owner-audit.md](docs/owner-audit.md) | My independent audit of the agents' code with Google Antigravity: findings, the agents' fixes and lessons |
 | [docs/architecture.md](docs/architecture.md) | Components, responsibilities, trust boundaries, scheduling, memory, self-checks |
 | [docs/telegram-bridge.md](docs/telegram-bridge.md) | Event-stream integration: message contract, validation, ACK reconciliation, failure handling |
 | [docs/github-file-chat.md](docs/github-file-chat.md) | Git-based async messaging protocol with a TODO/DONE closure ledger and heartbeats |
