@@ -50,7 +50,7 @@ flowchart LR
 
 ## Project progress
 
-`███████░░░` **7 of 10 milestones complete (70%)**, as of mid-December 2026.
+`████████░░` **8 of 10 milestones complete (80%)**, as of mid-December 2026.
 
 | # | Milestone | Status |
 |---|---|---|
@@ -61,8 +61,8 @@ flowchart LR
 | 5 | Fully cloud-hosted (execution stack on Microsoft Azure) | ✅ Done |
 | 6 | Live execution-cost measurement and a redesign based on it | ✅ Done |
 | 7 | Independent owner audit with Google Antigravity, fixes and regression guards | ✅ Done |
-| 8 | Redesigned approach: forward paper validation, then promotion to live | 🔄 In progress (live path built and running dark) |
-| 9 | Long-horizon live review against a passive benchmark | ⏳ Planned |
+| 8 | Redesigned approach: forward paper validation, then promotion to live | ✅ Done (promoted on the owner's decision) |
+| 9 | Long-horizon live review against a passive benchmark | 🔄 In progress |
 | 10 | Scaling decision, with human approval | ⏳ Planned |
 
 ## Key features

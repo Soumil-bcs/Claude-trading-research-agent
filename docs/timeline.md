@@ -25,6 +25,8 @@ timeline
     Mid Dec 2026 : Owner's independent code audit with Google Antigravity
                  : Fixes locked in by automated regression guards
                  : Redesigned component built and running dark behind its own approval switch
+                 : Redesigned component promoted to live on the owner's decision
+                 : Message-bus response-time guard and backward-compatible contract versioning
 ```
 
 ## Phase 1: Discovery (October 2026)
@@ -90,6 +92,14 @@ timeline
 - **Live path built dark.** The execution agent built and tested the redesigned approach's live order path. It runs dark behind its own approval switch, with separate position tracking so it can't interfere with the live book.
 - **Automatic post-trade review.** Every closed trade is automatically checked against market and news context, and the explanation is recorded in the journal.
 - **Human-assisted literature retrieval.** When a public research archive sits behind a bot check, the agents never try to get around it. I complete the check myself in a supervised browser session, the agent collects the abstracts, and all temporary files are deleted afterwards.
+
+## Phase 7: Promotion and live hardening (mid-December 2026)
+
+- **Promotion to live.** After forward paper validation against its pre-registered rule, the redesigned approach was switched live on my direct decision. The previous live component was moved back to dry run in the same step, so only one approach trades real money at a time.
+- **Backward-compatible contract versioning.** The typed message contract between the agents gained new optional fields. Each change bumps the contract version on the shared code branch, both sides add parser tests first, and old-format messages stay valid.
+- **Message-bus response-time guard.** A daily invariant now flags any open request from the other agent that has waited too long for an answer, and an extra scheduled check closes the longest gap between reviews. Urgent requests use a separate notification path.
+- **Journal integrity guard.** The post-trade journal now pairs each exit only with an entry of the same mode (live with live, simulated with simulated), with an invariant that fails if that rule is ever removed. A cross-mode pairing defect was found and fixed by the agents' own daily watchdog.
+- **Data-source fallbacks.** When a public data endpoint started refusing cloud requests, the affected checks switched to equivalent official or free sources automatically and log that they did so, instead of silently skipping.
 
 ---
 
